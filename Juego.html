@@ -1,0 +1,44 @@
+<html ng-app="JuegoBingo">
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script src="js/Juego.js"></script>
+    <link href="estilos/estilos.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body ng-controller="ControladorJuegoBingo">
+
+    <h1 id="titulos">Mini Tragaperras</h1>
+
+    
+    <div class="botones">
+        <button class="boton" ng-click="girar()">
+            <img src="imagenes/palanca.jpg">
+        </button>
+    </div>
+
+   
+    <div class="ruleta">
+        <div class="carrete" ng-repeat="img in imagenes">
+            <img ng-src="{{img}}" class="simbolo">
+        </div>
+    </div>
+
+    
+    <h2 class="resultado" ng-class="colorResultado">{{mensaje}}</h2>
+
+    
+    <table class="tabla">
+        <tr>
+            <th>Ganadas</th>
+            <th>Casi</th>
+            <th>Perdidas</th>
+        </tr>
+        <tr>
+            <td>{{estadisticas.ganadas}}</td>
+            <td>{{estadisticas.casi}}</td>
+            <td>{{estadisticas.perdidas}}</td>
+        </tr>
+    </table>
+
+</body>
+</html>
